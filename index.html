@@ -160,14 +160,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="card"><h3 data-i18n="req_h">المطلوب منك</h3>
         <ul class="checks"><li data-i18n="req1">عندك موتوسيكل أو عجلة</li><li data-i18n="req2">ساكن أو شغّال في القاهرة أو الجيزة</li></ul></div>
       <div class="card"><h3 data-i18n="steps_h">إزاي تبدأ</h3>
-        <ol class="steps"><li data-i18n="s1">املا بياناتك في صفحة التقديم</li><li data-i18n="s2">ابعتها لنا على واتساب</li><li data-i18n="s3">هنتواصل معاك ونكمّل الباقي</li></ol></div>
+        <ol class="steps"><li data-i18n="s1">املا بياناتك في صفحة التقديم</li><li data-i18n="s2">اضغط ابعت</li><li data-i18n="s3">هنتواصل معاك ونكمّل الباقي</li></ol></div>
     </div>
     <div class="actions"><a class="btn btn-main" href="#apply" data-i18n="cta_apply">قدّم دلوقتي</a></div>
   </section>
 
   <section class="page" id="apply" hidden>
     <h2 class="sec-title" data-i18n="ap_h">قدّم دلوقتي</h2>
-    <p class="sec-sub" data-i18n="ap_sub">املا البيانات وهنجهّز لك رسالة واتساب جاهزة للإرسال.</p>
+    <p class="sec-sub" data-i18n="ap_sub">املا البيانات واضغط ابعت، وهنتواصل معاك.</p>
     <form class="card form-card" id="applyForm" novalidate>
       <div class="field"><label for="fName" data-i18n="f_name">الاسم بالكامل</label><input id="fName" autocomplete="name"></div>
       <div class="field"><label for="fPhone" data-i18n="f_phone">رقم الموبايل</label><input id="fPhone" inputmode="tel" autocomplete="tel" dir="ltr"></div>
@@ -175,8 +175,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="field"><label for="fVeh" data-i18n="f_veh">وسيلة التوصيل</label>
         <select id="fVeh"><option value="moto" data-i18n="v_moto">موتوسيكل</option><option value="bike" data-i18n="v_bike">عجلة</option></select></div>
       <p class="err" id="err" role="alert"></p>
-      <a class="btn btn-main" id="sendWa" data-wa target="_blank" rel="noopener" data-i18n="f_send">افتح واتساب وابعت</a>
-      <p class="hint" data-i18n="f_hint">الزرار بيفتح واتساب برسالة جاهزة. لازم تدوس إرسال هناك عشان بياناتك توصلنا.</p>
+      <button class="btn btn-main" type="submit" id="sendBtn" data-i18n="f_send">ابعت</button>
+      <p class="hint" id="okMsg" role="status" style="color:var(--ok);font-weight:700"></p>
     </form>
   </section>
 
@@ -201,7 +201,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 (function(){
   /* ====== عدّل هنا فقط: بيانات المكتب ====== */
   var CFG = {
-    phone: "01034408941"   /* رقم التليفون/واتساب - اكتبه بصيغة 01xxxxxxxxx */
+    phone: "01034408941",  /* رقم التليفون/واتساب - اكتبه بصيغة 01xxxxxxxxx */
+    sheet: "https://script.google.com/macros/s/AKfycbzst5JSoQPO8PXt8_mx2Qy6u4Gwi5h7CTxmktmJkefE_qCEGEA1u725P3QEySGmDAJWIA/exec"   /* لينك جوجل شيت */
   };
   /* ========================================= */
   var intl = "20" + CFG.phone.replace(/\D/g,"").replace(/^0/,"");
@@ -218,11 +219,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       b2_h:"شنطة وتيشيرت مجانًا",b2_p:"شنطة توصيل وتيشيرت هدية لأول 250 طلب تقديم.",
       b3_h:"تعيين فوري",b3_p:"بنوظّف دلوقتي في كل مناطق القاهرة والجيزة.",
       req_h:"المطلوب منك",req1:"عندك موتوسيكل أو عجلة",req2:"ساكن أو شغّال في القاهرة أو الجيزة",
-      steps_h:"إزاي تبدأ",s1:"املا بياناتك في صفحة التقديم",s2:"ابعتها لنا على واتساب",s3:"هنتواصل معاك ونكمّل الباقي",
-      ap_h:"قدّم دلوقتي",ap_sub:"املا البيانات وهنجهّز لك رسالة واتساب جاهزة للإرسال.",
+      steps_h:"إزاي تبدأ",s1:"املا بياناتك في صفحة التقديم",s2:"اضغط ابعت",s3:"هنتواصل معاك ونكمّل الباقي",
+      ap_h:"قدّم دلوقتي",ap_sub:"املا البيانات واضغط ابعت، وهنتواصل معاك.",
       f_name:"الاسم بالكامل",f_phone:"رقم الموبايل",f_area:"المنطقة",f_area_ph:"مثال: مدينة نصر، فيصل، الهرم",
       f_veh:"وسيلة التوصيل",v_moto:"موتوسيكل",v_bike:"عجلة",
-      f_send:"افتح واتساب وابعت",f_hint:"الزرار بيفتح واتساب برسالة جاهزة. لازم تدوس إرسال هناك عشان بياناتك توصلنا.",
+      f_send:"ابعت",sending:"بنبعت...",sent:"بياناتك وصلت، وهنتواصل معاك.",fail:"البيانات متبعتتش. جرّب تاني أو كلّمنا واتساب.",
       err:"اكتب اسمك ورقم موبايلك الأول.",
       msg:"أنا عاوز أنضم لفريق طلبات عن طريق مكتب وصل.\nالاسم: {n}\nالموبايل: {p}\nالمنطقة: {a}\nالوسيلة: {v}",
       c_h:"تواصل معانا",c_sub:"اتصال أو واتساب على نفس الرقم.",c_label:"رقم المكتب",
@@ -239,11 +240,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       b2_h:"Free bag and T-shirt",b2_p:"A delivery bag and T-shirt for the first 250 applications.",
       b3_h:"Immediate hiring",b3_p:"We are hiring right now in all areas of Cairo and Giza.",
       req_h:"What you need",req1:"You own a motorcycle or a bicycle",req2:"You live or work in Cairo or Giza",
-      steps_h:"How to start",s1:"Fill in your details on the Apply page",s2:"Send them to us on WhatsApp",s3:"We contact you and finish the rest",
-      ap_h:"Apply now",ap_sub:"Fill in your details and we prepare a WhatsApp message ready to send.",
+      steps_h:"How to start",s1:"Fill in your details on the Apply page",s2:"Press Send",s3:"We contact you and finish the rest",
+      ap_h:"Apply now",ap_sub:"Fill in your details and press Send, and we will contact you.",
       f_name:"Full name",f_phone:"Mobile number",f_area:"Area",f_area_ph:"e.g. Nasr City, Faisal, Haram",
       f_veh:"Vehicle",v_moto:"Motorcycle",v_bike:"Bicycle",
-      f_send:"Open WhatsApp and send",f_hint:"The button opens WhatsApp with a ready message. You must press send there for us to receive your details.",
+      f_send:"Send",sending:"Sending...",sent:"We received your details and will contact you.",fail:"Not sent. Try again or message us on WhatsApp.",
       err:"Enter your name and mobile number first.",
       msg:"I want to join the Talabat team through WSL office.\nName: {n}\nMobile: {p}\nArea: {a}\nVehicle: {v}",
       c_h:"Contact us",c_sub:"Call or WhatsApp on the same number.",c_label:"Office number",
@@ -253,12 +254,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   var lang="ar";
   try{var s=localStorage.getItem("wsl-lang");if(s==="en"||s==="ar")lang=s}catch(e){}
   function $(i){return document.getElementById(i)}
-  function updateWa(){
-    var d=T[lang],sel=$("fVeh"),v=sel.options[sel.selectedIndex].textContent;
-    var text=d.msg.replace("{n}",$("fName").value.trim()).replace("{p}",$("fPhone").value.trim()).replace("{a}",$("fArea").value.trim()).replace("{v}",v);
-    document.querySelectorAll("[data-wa]").forEach(function(a){a.href=WA});
-    $("sendWa").href=WA+"?text="+encodeURIComponent(text);
-  }
   function applyLang(){
     var d=T[lang];
     document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
@@ -266,7 +261,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){var k=el.getAttribute("data-i18n-ph");if(d[k]!=null)el.setAttribute("placeholder",d[k])});
     $("langBtn").textContent=d.other;document.title=d.title;
     $("phoneText").textContent=CFG.phone;$("callBtn").href="tel:+"+intl;
-    updateWa();
+    document.querySelectorAll("[data-wa]").forEach(function(a){a.href=WA});
+    $("err").textContent="";$("okMsg").textContent="";
   }
   function route(){
     var id=(location.hash||"#home").slice(1);
@@ -276,11 +272,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     window.scrollTo(0,0);
   }
   $("langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("wsl-lang",lang)}catch(e){}applyLang()});
-  ["fName","fPhone","fArea","fVeh"].forEach(function(i){$(i).addEventListener("input",updateWa);$(i).addEventListener("change",updateWa)});
-  $("applyForm").addEventListener("submit",function(e){e.preventDefault()});
-  $("sendWa").addEventListener("click",function(e){
-    updateWa();
-    if(!$("fName").value.trim()||!$("fPhone").value.trim()){e.preventDefault();$("err").textContent=T[lang].err}else{$("err").textContent=""}
+    $("applyForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var btn=$("sendBtn"),sel=$("fVeh"),name=$("fName").value.trim(),phone=$("fPhone").value.trim();
+    $("okMsg").textContent="";
+    if(!name||!phone){$("err").textContent=T[lang].err;return}
+    $("err").textContent="";btn.disabled=true;btn.textContent=T[lang].sending;
+    var body=new URLSearchParams({name:name,phone:phone,area:$("fArea").value.trim(),vehicle:sel.options[sel.selectedIndex].textContent});
+    fetch(CFG.sheet,{method:"POST",body:body})
+      .then(function(r){return r.text()})
+      .then(function(t){if(t.trim()!=="ok")throw new Error();$("applyForm").reset();$("okMsg").textContent=T[lang].sent})
+      .catch(function(){$("err").textContent=T[lang].fail})
+      .then(function(){btn.disabled=false;btn.textContent=T[lang].f_send});
   });
   $("copyBtn").addEventListener("click",function(){
     var b=this;
